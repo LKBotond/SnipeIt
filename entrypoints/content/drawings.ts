@@ -15,18 +15,17 @@ export function handleDrawing(
 ): Promise<SelectionRectangle | null> {
   return new Promise((resolve) => {
     let isDragging = false;
-
     let start: Point | null = null;
     let current: Point | null = null;
 
     const onMouseDown = (event: MouseEvent) => {
-      isDragging = true;
+      if (event.button !== 0) return; 
 
+      isDragging = true;
       start = {
         x: event.clientX,
         y: event.clientY,
       };
-
       current = start;
     };
 
@@ -40,6 +39,7 @@ export function handleDrawing(
 
       drawSelection(canvas, start, current, ctx);
     };
+
     const onEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         listenerCleanup();
@@ -47,28 +47,25 @@ export function handleDrawing(
       }
     };
 
-    const onMouseUp = () => {
+    const onMouseUp = (event: MouseEvent) => {
+      if (event.button !== 0 || !isDragging || !start || !current) return;
+
       isDragging = false;
-
-      if (!start || !current) {
-        listenerCleanup();
-        return;
-      }
-
       const rectangle = getSelectionRectangle(start, current);
       listenerCleanup();
       resolve(rectangle);
     };
+
     const listenerCleanup = () => {
-      canvas.removeEventListener("mousedown", onMouseDown);
-      canvas.removeEventListener("mousemove", onMouseMove);
-      canvas.removeEventListener("mouseup", onMouseUp);
+      window.removeEventListener("mousedown", onMouseDown);
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mouseup", onMouseUp);
       window.removeEventListener("keydown", onEscape);
     };
 
-    canvas.addEventListener("mousedown", onMouseDown);
-    canvas.addEventListener("mousemove", onMouseMove);
-    canvas.addEventListener("mouseup", onMouseUp);
+    window.addEventListener("mousedown", onMouseDown);
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mouseup", onMouseUp);
     window.addEventListener("keydown", onEscape);
   });
 }
