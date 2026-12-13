@@ -14,6 +14,14 @@ export function saveShortCut(shortcut: ShortCut) {
   return saveToLocal("userSpecific", shortcut);
 }
 
+export function saveAsCached(languagePacks: string[]) {
+  return saveToLocal("cahced", languagePacks);
+}
+
+export function loadCached() {
+  return loadFromLocal("cached");
+}
+
 export function deleteUserShortcut() {
   return deleteFromLocal("userSpecific");
 }
@@ -25,20 +33,23 @@ export function loadUsersShortCut(): Promise<ShortCut | undefined> {
 export function loadUsersLanguagePacks(): Promise<string[] | undefined> {
   return loadFromLocal("languagePacks");
 }
+
 export function saveUserLanguagePacks(languagePacks: string[]) {
   return saveToLocal("languagePacks", languagePacks);
 }
-export function loadDefaultFormat():Formats[] {
-  return [{name:"png",mime:"image/png"}]
+
+export function loadDefaultFormat(): Formats[] {
+  return [{ name: "png", mime: "image/png" }];
 }
 
 export function saveUserFormats(formats: Formats[]) {
-  return saveToLocal("userFormats", formats)
+  return saveToLocal("userFormats", formats);
 }
 
 export function deleteUserFormats() {
-  return deleteFromLocal("userFormats")
+  return deleteFromLocal("userFormats");
 }
+
 export function loadUserFormats(): Promise<Formats[] | undefined> {
-  return loadFromLocal("userFormats")
+  return loadFromLocal("userFormats");
 }
