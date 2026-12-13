@@ -22,11 +22,13 @@ import {
   RESET_SHORTCUT,
   GET_FORMATS,
   SET_FORMATS,
+  GET_STATUS,
 } from "../utils/actions";
 import { extractImg, setLanguages } from "../messaging";
 import { grabAndExtractViewPort } from "../../screenshot";
 
 import { handleContextUpdate } from "../../contextMenus/contextMenu";
+import { loadStatus, type ExtensionStatus } from "../utils/status";
 
 interface MessageMap {
   GET_SHORTCUT: {
@@ -64,6 +66,10 @@ interface MessageMap {
   SET_FORMATS: {
     payload: Formats[];
     response: void;
+  };
+  GET_STATUS: {
+    payload: void;
+    response: ExtensionStatus;
   };
 }
 
@@ -133,5 +139,9 @@ export const MessageHandler: MessageHandlerMap = {
     console.debug("invoked: ", SET_FORMATS);
     console.debug("payload: ", payload);
     return await handleContextUpdate(payload);
+  },
+  GET_STATUS: async () => {
+    console.debug("invoked: ", GET_STATUS);
+    return await loadStatus();
   },
 };

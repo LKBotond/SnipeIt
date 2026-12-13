@@ -11,3 +11,4 @@ export const GET_FORMATS = "GET_FORMATS";
 export const SET_FORMATS = "SET_FORMATS";
 export const INITIALIZE = "INITIALIZE";
 export const RESET_SHORTCUT = "RESET_SHORTCUT";
+export const GET_STATUS="GET_STATUS"

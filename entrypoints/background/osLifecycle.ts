@@ -2,6 +2,7 @@ import { browser } from "wxt/browser";
 import { loadUsersLanguagePacks } from "./storage";
 import { initializeWorker } from "./messaging/messaging";
 import {
+  LOADING,
   OFFSCREEN_INITIALIZATION_FAILED,
   OK,
   updateStatus,
@@ -32,6 +33,7 @@ async function initializeOCR() {
 
 export async function initializeOffscreen() {
   try {
+    await updateStatus(LOADING);
     await checkOrCreateOffscreen();
     await initializeOCR();
     await updateStatus(OK);

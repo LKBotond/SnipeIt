@@ -7,10 +7,10 @@ import {
 } from "./background/contextMenus/contextMenu";
 
 export default defineBackground(() => {
- browser.runtime.onInstalled.addListener(async () => {
+  browser.runtime.onInstalled.addListener(async () => {
     try {
-      await initializeContextMenus();
       await initializeOffscreen();
+      await initializeContextMenus();
     } catch (err) {
       console.error("Installation setup failed:", err);
     }

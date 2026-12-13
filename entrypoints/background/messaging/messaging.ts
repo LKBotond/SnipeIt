@@ -14,6 +14,7 @@ import {
   GET_LANG,
   GET_FORMATS,
   SET_FORMATS,
+  GET_STATUS,
 } from "./utils/actions";
 
 import type {
@@ -21,6 +22,7 @@ import type {
   ImageExtractionRequest,
 } from "./utils/commonInterfaces";
 import type { Formats } from "@/entrypoints/popup/app/views/options/formats";
+import type { ExtensionStatus } from "./utils/status";
 
 function sendMessage<T_Message, T_Response>(
   message: T_Message,
@@ -49,6 +51,9 @@ export function getActiveFormats(): Promise<Formats[]> {
 }
 export function updateActiveFormats(newFormats: Formats[]): Promise<void> {
   return sendMessage({ action: SET_FORMATS, payload: newFormats });
+}
+export function getStatus(): Promise<ExtensionStatus> {
+  return sendMessage({ action: GET_STATUS });
 }
 
 //used in content -> background messaging
