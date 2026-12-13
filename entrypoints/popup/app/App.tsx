@@ -106,6 +106,13 @@ function App() {
           className={baseClasses}
         />
       )}
+       {view === "error" && (
+        <ErrorView
+          setView={setView}
+          shortcut={shortCut}
+          className={baseClasses}
+        />
+      )}
     </>
   );
 }
