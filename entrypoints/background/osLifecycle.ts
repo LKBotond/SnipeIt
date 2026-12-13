@@ -1,6 +1,11 @@
 import { browser } from "wxt/browser";
 import { loadUsersLanguagePacks } from "./storage";
 import { initializeWorker } from "./messaging/messaging";
+import {
+  OFFSCREEN_INITIALIZATION_FAILED,
+  OK,
+  updateStatus,
+} from "./messaging/utils/status";
 async function checkOrCreateOffscreen() {
   if (await browser.offscreen.hasDocument()) {
     return;
@@ -19,10 +24,19 @@ async function initializeOCR() {
     languagepacks = ["eng"];
   }
   const success = await initializeWorker(languagepacks);
-  if (!success) throw new Error("Language packs failed to load");
+  if (!success) {
+    updateStatus(OFFSCREEN_INITIALIZATION_FAILED);
+    throw new Error("Language packs failed to load");
+  }
 }
 
 export async function initializeOffscreen() {
-  await checkOrCreateOffscreen();
-  await initializeOCR();
+  try {
+    await checkOrCreateOffscreen();
+    await initializeOCR();
+    await updateStatus(OK);
+  } catch (error) {
+    await updateStatus(OFFSCREEN_INITIALIZATION_FAILED);
+    throw error;
+  }
 }

@@ -9,20 +9,28 @@ export function setLanguagePacks(langugePacks: string[]) {
   languages = langugePacks;
 }
 
-export async function initializeWorker() {
-  if (worker) {
-    await worker.terminate();
-  }
-  worker = await Tesseract.createWorker(languages, 1, {
-    workerPath: browser.runtime.getURL("/tesseract/worker.min.js"),
-    corePath: browser.runtime.getURL("/tesseract/tesseract-core-simd.wasm.js"),
-    workerBlobURL: false,
-  });
+export async function initializeWorker(): Promise<boolean> {
+  try {
 
   if (worker) {
-    return true;
+    await worker.terminate();
+    worker = null;
   }
-  return false;
+
+    worker = await Tesseract.createWorker(languages, 1, {
+      workerPath: browser.runtime.getURL("/tesseract/worker.min.js"),
+      corePath: browser.runtime.getURL(
+        "/tesseract/tesseract-core-simd.wasm.js",
+      ),
+      workerBlobURL: false,
+    });
+      return  Boolean(worker);
+      
+  } catch (err) {
+    console.error("Failed to initialize Tesseract worker:", err);
+    worker = null;
+    return false;
+  }
 }
 export async function updateLangPreferences(languagePacks: string[]) {
   setLanguagePacks(languagePacks);

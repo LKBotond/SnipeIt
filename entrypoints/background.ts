@@ -7,20 +7,22 @@ import {
 } from "./background/contextMenus/contextMenu";
 
 export default defineBackground(() => {
-  initializeContextMenus()
-    .then(() => {
-      console.debug("context menus initialized");
-    })
-    .catch((error) => {
-      console.error("failed to set up the context menus, ", error);
-    });
-  initializeOffscreen()
-    .then(() => {
-      console.debug("Offscreen document checked/set up successfully");
-    })
-    .catch((error) => {
-      console.error("Failed to create offscreen document:", error);
-    });
+ browser.runtime.onInstalled.addListener(async () => {
+    try {
+      await initializeContextMenus();
+      await initializeOffscreen();
+    } catch (err) {
+      console.error("Installation setup failed:", err);
+    }
+  });
+
+  browser.runtime.onStartup.addListener(async () => {
+    try {
+      await initializeOffscreen();
+    } catch (err) {
+      console.error("Startup setup failed:", err);
+    }
+  });
 
   browser.contextMenus.onClicked.addListener((info) => {
     handleConversion(info)
