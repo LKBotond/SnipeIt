@@ -15,6 +15,7 @@ import {
   GET_FORMATS,
   SET_FORMATS,
   GET_STATUS,
+  REINITIALIZE,
 } from "./utils/actions";
 
 import type {
@@ -54,6 +55,10 @@ export function updateActiveFormats(newFormats: Formats[]): Promise<void> {
 }
 export function getStatus(): Promise<ExtensionStatus> {
   return sendMessage({ action: GET_STATUS });
+}
+
+export function reinitializeOffscreen(): Promise<ExtensionStatus> {
+  return sendMessage({ action: REINITIALIZE });
 }
 
 //used in content -> background messaging

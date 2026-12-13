@@ -23,12 +23,14 @@ import {
   GET_FORMATS,
   SET_FORMATS,
   GET_STATUS,
+  REINITIALIZE,
 } from "../utils/actions";
 import { extractImg, setLanguages } from "../messaging";
 import { grabAndExtractViewPort } from "../../screenshot";
 
 import { handleContextUpdate } from "../../contextMenus/contextMenu";
 import { loadStatus, type ExtensionStatus } from "../utils/status";
+import { initializeOffscreen } from "../../osLifecycle";
 
 interface MessageMap {
   GET_SHORTCUT: {
@@ -68,6 +70,10 @@ interface MessageMap {
     response: void;
   };
   GET_STATUS: {
+    payload: void;
+    response: ExtensionStatus;
+  };
+  REINITIALIZE: {
     payload: void;
     response: ExtensionStatus;
   };
@@ -142,6 +148,11 @@ export const MessageHandler: MessageHandlerMap = {
   },
   GET_STATUS: async () => {
     console.debug("invoked: ", GET_STATUS);
+    return await loadStatus();
+  },
+  REINITIALIZE: async () => {
+    console.debug("invoked: ", REINITIALIZE);
+    await initializeOffscreen();
     return await loadStatus();
   },
 };
