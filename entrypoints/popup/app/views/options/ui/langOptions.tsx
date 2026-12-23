@@ -12,11 +12,13 @@ import {
   getActiveLanguagePacks,
   updateLanguagePacks,
 } from "@/entrypoints/background/messaging/messaging";
+import { filterDuplicates } from "@/entrypoints/background/messaging/utils/cahce";
 
 interface LangOptionsProps extends BaseSubOptionsProps {}
 
 function LanguageOptions(props: LangOptionsProps) {
   const [languages, setLanguages] = useState<string[]>([]);
+  const [cachedLanguages, setCachedLanguages] = useState<string[]>([]);
   const [initialLoading, setInitialLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -25,9 +27,11 @@ function LanguageOptions(props: LangOptionsProps) {
 
     const loadPacks = async () => {
       try {
-        const activePacks = await getActiveLanguagePacks();
-        if (isMounted && activePacks) {
-          setLanguages(activePacks);
+        const languagePacks = await getActiveLanguagePacks();
+        console.log("loaded packs:", languagePacks);
+        if (isMounted && languagePacks) {
+          setLanguages(languagePacks.available);
+          setCachedLanguages(languagePacks.cached);
         }
       } catch (error) {
         console.error("failed to fetch language packs: ", error);
@@ -51,6 +55,7 @@ function LanguageOptions(props: LangOptionsProps) {
       console.error("failed to update language Packs: ", error);
     } finally {
       setIsSaving(false);
+      setCachedLanguages(filterDuplicates(cachedLanguages, languages));
     }
   };
 
@@ -74,11 +79,19 @@ function LanguageOptions(props: LangOptionsProps) {
           }
         }}
       >
-        {EUROPEAN_LANGUAGES.map((lang) => (
-          <ToggleButton key={lang.code} value={lang.code}>
-            {lang.name}
-          </ToggleButton>
-        ))}
+        {EUROPEAN_LANGUAGES.map((lang) => {
+          const isCached = cachedLanguages.includes(lang.code);
+
+          return (
+            <ToggleButton
+              key={lang.code}
+              value={lang.code}
+              sx={isCached ? { color: "success.main" } : undefined}
+            >
+              {lang.name}
+            </ToggleButton>
+          );
+        })}
       </ToggleButtonGroup>
 
       <Button

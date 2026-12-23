@@ -1,7 +1,10 @@
 import type { ShortCut } from "@/entrypoints/popup/app/views/options/ui/shortcutOptions";
 import type { SelectionRectangle } from "@/entrypoints/content/drawings";
 import type { Formats } from "@/entrypoints/popup/app/views/options/formats";
-import type { ImageExtractionRequest } from "../utils/commonInterfaces";
+import type {
+  ImageExtractionRequest,
+  LanguagePacks,
+} from "../utils/commonInterfaces";
 import {
   loadUsersShortCut,
   loadDefault,
@@ -31,6 +34,10 @@ import { grabAndExtractViewPort } from "../../screenshot";
 import { handleContextUpdate } from "../../contextMenus/contextMenu";
 import { loadStatus, type ExtensionStatus } from "../utils/status";
 import { initializeOffscreen } from "../../osLifecycle";
+import {
+  handleLanguageLoading,
+  handleLanguageUpdate,
+} from "./languageHandlers";
 
 interface MessageMap {
   GET_SHORTCUT: {
@@ -59,7 +66,7 @@ interface MessageMap {
   };
   GET_LANG: {
     payload: void;
-    response: string[];
+    response: LanguagePacks;
   };
   GET_FORMATS: {
     payload: void;
@@ -123,15 +130,12 @@ export const MessageHandler: MessageHandlerMap = {
   },
   UPDATE_LANG: async (payload) => {
     console.debug("invoked: ", UPDATE_LANG);
-    if (!payload || payload.length === 0) payload = ["eng"];
-    await saveUserLanguagePacks(payload);
+    await handleLanguageUpdate(payload);
     return setLanguages(payload);
   },
   GET_LANG: async () => {
     console.debug("Invoked: ", GET_LANG);
-    let languagePacks = await loadUsersLanguagePacks();
-    if (!languagePacks) languagePacks = ["eng"];
-    return languagePacks;
+    return handleLanguageLoading();
   },
   GET_FORMATS: async () => {
     console.debug("invoked: ", GET_FORMATS);

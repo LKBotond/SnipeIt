@@ -15,13 +15,13 @@ export function saveShortCut(shortcut: ShortCut) {
 }
 
 export function saveAsCached(languagePacks: string[]) {
-  return saveToLocal("cahced", languagePacks);
+  return saveToLocal("cached", languagePacks);
 }
 
-export function loadCached() {
-  return loadFromLocal("cached");
+export async function loadCached() {
+  const cached = await loadFromLocal<string[]>("cached");
+  return cached?.length ? cached : ["eng"];
 }
-
 export function deleteUserShortcut() {
   return deleteFromLocal("userSpecific");
 }

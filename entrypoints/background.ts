@@ -50,7 +50,7 @@ export default defineBackground(() => {
         })
         .catch((error) => {
           console.error(`Error in handler for ${action}:`, error);
-          sendResponse(undefined);
+          sendResponse(error);
         });
 
       return true;

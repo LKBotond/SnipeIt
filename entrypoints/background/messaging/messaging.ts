@@ -21,6 +21,7 @@ import {
 import type {
   TextExtractionRequest,
   ImageExtractionRequest,
+  LanguagePacks,
 } from "./utils/commonInterfaces";
 import type { Formats } from "@/entrypoints/popup/app/views/options/formats";
 import type { ExtensionStatus } from "./utils/status";
@@ -44,7 +45,7 @@ export function resetShortcut(): Promise<ShortCut> {
 export function updateLanguagePacks(languages: string[]): Promise<void> {
   return sendMessage({ action: UPDATE_LANG, payload: languages });
 }
-export function getActiveLanguagePacks(): Promise<string[]> {
+export function getActiveLanguagePacks(): Promise<LanguagePacks> {
   return sendMessage({ action: GET_LANG });
 }
 export function getActiveFormats(): Promise<Formats[]> {
