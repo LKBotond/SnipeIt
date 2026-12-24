@@ -54,7 +54,7 @@ export default defineContentScript({
       } catch (error) {
         console.error("failed to capture the screenshot: ", error);
       } finally {
-        removeCanvas(); //fallback for something unexpected
+        removeCanvas();
         removeLoadingScreen();
         removeScrollListeners();
         capturing = false;

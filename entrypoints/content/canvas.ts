@@ -1,27 +1,28 @@
+import { createShadowRoot } from "./shadowRoot";
+
 const CANVAS_ID = "SnipeIt-Canvas";
+const CANVAS_SHADOW_ID = "SnipeIt-Canvas-Shadow";
 
 export function insertCanvas() {
-  let canvas = document.getElementById(CANVAS_ID) as HTMLCanvasElement | null;
+  removeCanvas();
   const dpr = window.devicePixelRatio;
+  const shadowRootForCanvas = createShadowRoot(CANVAS_SHADOW_ID);
+  const resetStyle = document.createElement("style");
+  resetStyle.textContent = `:host { all: initial; }`;
+  shadowRootForCanvas.appendChild(resetStyle);
 
-  if (!canvas) {
-    canvas = document.createElement("canvas");
-    canvas.id = CANVAS_ID;
+  const canvas = document.createElement("canvas");
+  canvas.id = CANVAS_ID;
 
-    setupCanvasStyling(canvas);
-    setupCanvasDimensions(canvas, dpr);
-    document.body.appendChild(canvas);
-  }
+  setupCanvasStyling(canvas);
+  setupCanvasDimensions(canvas, dpr);
+  shadowRootForCanvas.appendChild(canvas);
+
   const ctx = setupContext(canvas, dpr);
   return { canvas, ctx };
 }
 export function removeCanvas() {
-  const canvas = document.getElementById(CANVAS_ID);
-  const parent = canvas?.parentElement;
-  if (!canvas || !parent) {
-    return;
-  }
-  parent.removeChild(canvas);
+  document.querySelector(CANVAS_SHADOW_ID)?.remove();
 }
 function setupContext(canvas: HTMLCanvasElement, dpr: number) {
   const ctx = canvas.getContext("2d");
