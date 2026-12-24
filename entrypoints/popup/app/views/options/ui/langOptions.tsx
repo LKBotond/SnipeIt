@@ -6,6 +6,7 @@ import {
   ToggleButtonGroup,
   Button,
   CircularProgress,
+  Typography,
 } from "@mui/material";
 import type { BaseSubOptionsProps } from "./options";
 import {
@@ -13,6 +14,7 @@ import {
   updateLanguagePacks,
 } from "@/entrypoints/background/messaging/messaging";
 import { filterDuplicates } from "@/entrypoints/background/messaging/utils/cahce";
+import { Legend } from "./legend";
 
 interface LangOptionsProps extends BaseSubOptionsProps {}
 
@@ -71,6 +73,7 @@ function LanguageOptions(props: LangOptionsProps) {
 
   return (
     <Box hidden={props.hidden} className={props.className}>
+      <Legend></Legend>
       <ToggleButtonGroup
         value={languages}
         onChange={(_, newLanguages) => {
