@@ -23,9 +23,11 @@ export function addScrollListeners() {
   });
 }
 export function removeScrollListeners() {
-  document.removeEventListener("wheel", preventScroll);
-  document.removeEventListener("touchmove", preventScroll);
-  document.removeEventListener("keydown", preventKeyboardScroll);
+  document.removeEventListener("wheel", preventScroll, { capture: true });
+  document.removeEventListener("touchmove", preventScroll, { capture: true });
+  document.removeEventListener("keydown", preventKeyboardScroll, {
+    capture: true,
+  });
 }
 
 function preventScroll(event: WheelEvent | TouchEvent) {
