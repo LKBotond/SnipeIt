@@ -6,7 +6,6 @@ import {
   ToggleButtonGroup,
   Button,
   CircularProgress,
-  Typography,
 } from "@mui/material";
 import type { BaseSubOptionsProps } from "./options";
 import {
