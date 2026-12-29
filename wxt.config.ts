@@ -12,8 +12,18 @@ export default defineConfig({
       "clipboardWrite",
       "downloads",
       "contextMenus",
+      "activeTab",
+      "scripting",
     ],
-    host_permissions: ["<all_urls>"],
+    commands: {
+      "start-ocr": {
+        suggested_key: {
+          default: "Ctrl+Shift+X",
+          mac: "Command+Shift+X",
+        },
+        description: "Capture area for OCR / image conversion",
+      },
+    },
     content_security_policy: {
       extension_pages:
         "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';",
